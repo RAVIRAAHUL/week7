@@ -1,0 +1,531 @@
+============================================================================challenge yourself=============================================================================================
+
+----App.js----
+
+
+// WEEK 7 - CHALLENGE YOURSELF - App.js
+import React from 'react';
+import MusicStore from './components/musicstore'; // Correct component import
+
+function App() {
+  return (
+    <div className='App'>
+      <MusicStore />
+    </div>
+  );
+}
+
+export default App;
+
+
+----musicstore.jsx-----
+
+import React, { useState } from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
+
+const MusicStore = () => {
+  // Initial inventory state
+  const [inventory, setInventory] = useState([
+    { id: 1, name: "Acoustic Guitar", quantity: 10, price: 150 },
+    { id: 2, name: "Electric Keyboard", quantity: 10, price: 150 },
+    { id: 3, name: "Drum Set", quantity: 10, price: 150 },
+  ]);
+
+  // State for new item input
+  const [newItem, setNewItem] = useState({ name: "", quantity: "", price: "" });
+
+  // Handle input changes
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setNewItem({ ...newItem, [name]: value });
+  };
+
+  // Handle adding new item
+  const handleAddItem = () => {
+    const { name, quantity, price } = newItem;
+
+    if (!name || !quantity || !price) {
+      alert("Please fill in all fields");
+      return;
+    }
+
+    const newId = inventory.length + 1;
+    setInventory([
+      ...inventory,
+      { id: newId, name, quantity: parseInt(quantity), price: parseFloat(price) },
+    ]);
+
+    // Clear input fields
+    setNewItem({ name: "", quantity: "", price: "" });
+  };
+
+  return (
+    <div className="container my-4">
+      <h1>Music Store Inventory</h1>
+
+      <table className="table table-hover table-bordered">
+        <thead className="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Instrument / Album</th>
+            <th>Quantity</th>
+            <th>Price ($)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {inventory.map((item) => (
+            <tr key={item.id}>
+              <td>{item.id}</td>
+              <td>{item.name}</td>
+              <td>{item.quantity}</td>
+              <td>${item.price.toFixed(2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h3>Add New Item</h3>
+      <div className="mb-2">
+        <input
+          type="text"
+          className="form-control mb-2"
+          placeholder="Instrument / Album Name"
+          name="name"
+          value={newItem.name}
+          onChange={handleInputChange}
+        />
+        <input
+          type="number"
+          className="form-control mb-2"
+          placeholder="Quantity"
+          name="quantity"
+          value={newItem.quantity}
+          onChange={handleInputChange}
+        />
+        <input
+          type="number"
+          className="form-control mb-2"
+          placeholder="Price ($)"
+          name="price"
+          value={newItem.price}
+          onChange={handleInputChange}
+        />
+        <button className="btn btn-warning w-100 fw-bold" onClick={handleAddItem}>
+          Add Item
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default MusicStore;
+
+
+
+====================================================================================fix the code==========================================================================
+
+--------foodorder.jsx-------
+
+import React, { useState } from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
+
+const FoodOrder = () => {
+  // Initial orders state
+  const [orders, setOrders] = useState([
+    { id: 1, item: "Burger", quantity: 2, price: 150 },
+    { id: 2, item: "Pizza", quantity: 1, price: 200 },
+    { id: 3, item: "Pasta", quantity: 3, price: 200 },
+  ]);
+
+  // State for new order input
+  const [newOrder, setNewOrder] = useState({ item: "", quantity: "", price: "" });
+
+  // Handle input change
+  const handleNewOrderChange = (e) => {
+    const { name, value } = e.target;
+    setNewOrder({ ...newOrder, [name]: value });
+  };
+
+  // Add new order
+  const handleAddOrder = () => {
+    const { item, quantity, price } = newOrder;
+
+    if (!item || !quantity || !price) {
+      alert("Please fill in all fields");
+      return;
+    }
+
+    const newId = orders.length > 0 ? Math.max(...orders.map((order) => order.id)) + 1 : 1;
+
+    const orderToAdd = {
+      id: newId,
+      item,
+      quantity: parseInt(quantity),
+      price: parseFloat(price),
+    };
+
+    setOrders([...orders, orderToAdd]);
+
+    // Clear input fields
+    setNewOrder({ item: "", quantity: "", price: "" });
+  };
+
+  return (
+    <div className="container my-4">
+      <h1 className="text-center mb-4">Food Order Management</h1>
+
+      <table className="table table-striped table-bordered">
+        <thead className="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Food Item</th>
+            <th>Quantity</th>
+            <th>Price ($)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {orders.map((order) => (
+            <tr key={order.id}>
+              <td>{order.id}</td>
+              <td>{order.item}</td>
+              <td>{order.quantity}</td>
+              <td>${order.price.toFixed(2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2 className="text-success text-center mt-5">New Food Order</h2>
+      <div className="row g-2 mt-2">
+        <div className="col-md-4">
+          <input
+            type="text"
+            className="form-control"
+            placeholder="Food Item"
+            name="item"
+            value={newOrder.item}
+            onChange={handleNewOrderChange}
+          />
+        </div>
+        <div className="col-md-3">
+          <input
+            type="number"
+            className="form-control"
+            placeholder="Quantity"
+            name="quantity"
+            value={newOrder.quantity}
+            onChange={handleNewOrderChange}
+          />
+        </div>
+        <div className="col-md-3">
+          <input
+            type="number"
+            className="form-control"
+            placeholder="Price ($)"
+            name="price"
+            step="0.1"
+            value={newOrder.price}
+            onChange={handleNewOrderChange}
+          />
+        </div>
+        <div className="col-md-2">
+          <button className="btn btn-success w-100" onClick={handleAddOrder}>
+            Add Order
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default FoodOrder;
+
+
+===============================================practice at home========================================================
+
+---------app.js------------
+
+import React from 'react';
+import BookOrd from './components/Bookstore';
+
+function App() {
+  return (
+    <div className='App'>
+      <BookOrd />
+    </div>
+  );
+}
+
+export default App;
+
+
+--------bookstore.jsx--------
+
+import React, { useState } from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
+
+const BookOrd = () => {
+  // Initial books state
+  const [books, setBooks] = useState([
+    { id: 1, t: "The Great Gatsby", a: "F. Scott Fitzgerald", s: 12, p: 10.5 },
+    { id: 2, t: "1984", a: "George Orwell", s: 12, p: 8.99 },
+    { id: 3, t: "To Kill a Mockingbird", a: "Harper Lee", s: 10, p: 12.0 },
+  ]);
+
+  // State for new book input
+  const [newBook, setNewBook] = useState({ t: "", a: "", s: "", p: "" });
+
+  // Handle input change
+  const handleNOC = (e) => {
+    const { name, value } = e.target;
+    setNewBook({ ...newBook, [name]: value });
+  };
+
+  // Add new book
+  const handleAddBook = () => {
+    const { t, a, s, p } = newBook;
+
+    if (!t || !a || !s || !p) {
+      alert("Please fill in all fields");
+      return;
+    }
+
+    const newId = books.length > 0 ? Math.max(...books.map((book) => book.id)) + 1 : 1;
+
+    const bookToAdd = {
+      id: newId,
+      t,
+      a,
+      s: parseInt(s),
+      p: parseFloat(p),
+    };
+
+    setBooks([...books, bookToAdd]);
+    setNewBook({ t: "", a: "", s: "", p: "" });
+  };
+
+  return (
+    <div className="container my-4">
+      <h1 className="text-center mb-4">Bookstore Inventory</h1>
+      <h2>Available Books</h2>
+
+      <table className="table table-striped table-bordered">
+        <thead className="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Stock</th>
+            <th>Price ($)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {books.map((book) => (
+            <tr key={book.id}>
+              <td>{book.id}</td>
+              <td>{book.t}</td>
+              <td>{book.a}</td>
+              <td>{book.s}</td>
+              <td>${book.p.toFixed(2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2 className="text-success mt-5">Add New Book</h2>
+      <div className="row g-2 mt-2">
+        <div className="col-md-3">
+          <input
+            type="text"
+            className="form-control"
+            placeholder="Book Title"
+            name="t"
+            value={newBook.t}
+            onChange={handleNOC}
+          />
+        </div>
+        <div className="col-md-3">
+          <input
+            type="text"
+            className="form-control"
+            placeholder="Author"
+            name="a"
+            value={newBook.a}
+            onChange={handleNOC}
+          />
+        </div>
+        <div className="col-md-2">
+          <input
+            type="number"
+            className="form-control"
+            placeholder="Stock"
+            name="s"
+            value={newBook.s}
+            onChange={handleNOC}
+          />
+        </div>
+        <div className="col-md-2">
+          <input
+            type="number"
+            className="form-control"
+            placeholder="Price ($)"
+            name="p"
+            step="0.01"
+            value={newBook.p}
+            onChange={handleNOC}
+          />
+        </div>
+        <div className="col-md-2">
+          <button className="btn btn-success w-100" onClick={handleAddBook}>
+            Add Book
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default BookOrd;
+
+
+
+=====================================================================type the code======================================================
+
+
+
+
+----------------medicalshop.jsx---------------
+import React, { useState } from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
+
+const MedOrd = () => {
+  // Initial inventory
+  const [medicines, setMedicines] = useState([
+    { id: 1, n: "Paracetamol", q: 50, p: 2.5 },
+    { id: 2, n: "Aspirin", q: 30, p: 3 },
+    { id: 3, n: "Band-Aid", q: 100, p: 1 },
+  ]);
+
+  // State for new medicine
+  const [newMed, setNewMed] = useState({ n: "", q: "", p: "" });
+
+  // Handle input change
+  const handleNOC = (e) => {
+    const { name, value } = e.target;
+    setNewMed({ ...newMed, [name]: value });
+  };
+
+  // Add new medicine
+  const handleAddMedicine = () => {
+    const { n, q, p } = newMed;
+
+    if (!n || !q || !p) {
+      alert("Please fill in all fields");
+      return;
+    }
+
+    const newId = medicines.length > 0 ? Math.max(...medicines.map((med) => med.id)) + 1 : 1;
+
+    const medToAdd = {
+      id: newId,
+      n,
+      q: parseInt(q),
+      p: parseFloat(p),
+    };
+
+    setMedicines([...medicines, medToAdd]);
+    setNewMed({ n: "", q: "", p: "" });
+  };
+
+  return (
+    <div className="container my-4">
+      <h1 className="text-center mb-4">Medical Shop Inventory</h1>
+
+      <table className="table table-striped table-bordered">
+        <thead className="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Quantity</th>
+            <th>Price ($)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {medicines.map((med) => (
+            <tr key={med.id}>
+              <td>{med.id}</td>
+              <td>{med.n}</td>
+              <td>{med.q}</td>
+              <td>${med.p.toFixed(2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2 className="text-success mt-5">Add New Medicine</h2>
+      <div className="row g-2 mt-2">
+        <div className="col-md-4">
+          <input
+            type="text"
+            className="form-control"
+            placeholder="Medicine Name"
+            name="n"
+            value={newMed.n}
+            onChange={handleNOC}
+          />
+        </div>
+        <div className="col-md-3">
+          <input
+            type="number"
+            className="form-control"
+            placeholder="Quantity"
+            name="q"
+            value={newMed.q}
+            onChange={handleNOC}
+          />
+        </div>
+        <div className="col-md-3">
+          <input
+            type="number"
+            className="form-control"
+            placeholder="Price ($)"
+            name="p"
+            step="0.01"
+            value={newMed.p}
+            onChange={handleNOC}
+          />
+        </div>
+        <div className="col-md-2">
+          <button className="btn btn-success w-100" onClick={handleAddMedicine}>
+            Add Medicine
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default MedOrd;
+
+
+
+
+------------------app.js-------------------
+// WEEK 7 - TYPE THE CODE - App.js
+import React from 'react';
+import MedOrd from './components/MedicalShop';
+
+function App() {
+  return (
+    <div className='App'>
+      <MedOrd />
+    </div>
+  );
+}
+
+export default App;
+
+
+
+
+
